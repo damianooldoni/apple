@@ -21,3 +21,15 @@ test_that("All files in data/input are csv files", {
   )
 })
 
+test_that("All csv files in data/input have columns name, surname", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  name_surname_dfs <- lapply(input_files, read.csv)
+  names_dfs <- lapply(name_surname_dfs, names)
+  expect_true(
+    all(sapply(names_dfs, function(x) {all(x == c("name", "surname"))}))
+  )
+})
