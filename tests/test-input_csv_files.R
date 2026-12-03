@@ -12,7 +12,6 @@ test_that("Folder data/input contains at least one csv file", {
 test_that("All files in data/input are csv files", {
   input_files <- list.files(
     "data/input",
-    pattern = "\\.csv$",
     full.names = TRUE
   )
   expect_true(
