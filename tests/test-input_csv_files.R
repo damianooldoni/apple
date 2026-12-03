@@ -1,0 +1,34 @@
+library(testthat)
+
+test_that("Folder data/input contains at least one csv file", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  expect_true(length(input_files) > 0, "No CSV files found in data/input")
+})
+
+test_that("All files in data/input are csv files", {
+  input_files <- list.files(
+    "data/input",
+    full.names = TRUE
+  )
+  expect_true(
+    all(grepl("\\.csv$", input_files)),
+    "Not all files in data/input are CSV files"
+  )
+})
+
+test_that("All csv files in data/input have columns name, surname", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  name_surname_dfs <- lapply(input_files, read.csv)
+  names_dfs <- lapply(name_surname_dfs, names)
+  expect_true(
+    all(sapply(names_dfs, function(x) {all(x == c("name", "surname"))}))
+  )
+})
