@@ -20,6 +20,19 @@ test_that("All files in data/input are csv files", {
   )
 })
 
+test_that("Folder data/output contains only one csv file", {
+  output_files <- list.files(
+    "data/output",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  expect_identical(
+    length(output_files),
+    1L,
+    "There should be exactly one CSV file in data/output"
+  )
+})
+
 test_that("All csv files in data/input have columns name, surname", {
   input_files <- list.files(
     "data/input",
