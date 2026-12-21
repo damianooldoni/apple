@@ -32,3 +32,26 @@ test_that("All csv files in data/input have columns name, surname", {
     all(sapply(names_dfs, function(x) {all(x == c("name", "surname"))}))
   )
 })
+
+test_that("All columns of both input and output files are of type character", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  name_surname_dfs <- lapply(input_files, read.csv)
+  expect_true(
+    all(sapply(name_surname_dfs, function(x) {all(sapply(x, is.character))})),
+    "At least one input file contains non-character columns"
+  )
+  output_files <- list.files(
+    "data/output",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  output_dfs <- lapply(output_files, read.csv)
+  expect_true(
+    all(sapply(output_dfs, function(x) {all(sapply(x, is.character))})),
+    "Output file contains at least a non-character column"
+  )
+})
