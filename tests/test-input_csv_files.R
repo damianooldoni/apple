@@ -87,3 +87,28 @@ test_that("All input and output files do not contain NAs", {
     "Some files contain NAs"
   )
 })
+
+test_that("All names/surnames in output file are contained in input files", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  output_files <- list.files(
+    "data/output",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  input_dfs <- lapply(input_files, read.csv)
+  output_dfs <- lapply(output_files, read.csv)
+  input_names_surnames <- do.call(rbind, input_dfs)
+  output_names_surnames <- do.call(rbind, output_dfs)
+  expect_true(
+    all(output_names_surnames$name %in% input_names_surnames$name),
+    "Some names in output file are not contained in input files"
+  )
+  expect_true(
+    all(output_names_surnames$surname %in% input_names_surnames$surname),
+    "Some surnames in output file are not contained in input files"
+  )
+})
