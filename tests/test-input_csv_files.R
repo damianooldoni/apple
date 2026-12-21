@@ -55,3 +55,22 @@ test_that("All columns of both input and output files are of type character", {
     "Output file contains at least a non-character column"
   )
 })
+
+test_that("All input and output files do not contain NAs", {
+  input_files <- list.files(
+    "data/input",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  output_files <- list.files(
+    "data/output",
+    pattern = "\\.csv$",
+    full.names = TRUE
+  )
+  all_files <- c(input_files, output_files)
+  data_list <- lapply(all_files, read.csv)
+  expect_true(
+    all(sapply(data_list, function(x) {all(!is.na(x))})),
+    "Some files contain NAs"
+  )
+})
