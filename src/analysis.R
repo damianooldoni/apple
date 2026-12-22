@@ -1,4 +1,4 @@
-# Read all csv files from `data`
+# Read all csv files from `data/input`
 csv_files <- list.files(
   path = file.path("data", "input"),
   pattern = "[a-z]{2,}\\.csv$",
